@@ -1,0 +1,52 @@
+# Ouvir settings. Lines starting with # are explanations.
+# Restart Ouvir after changing this file.
+
+# true also writes the full spoken or typed text to the log.
+debug = false
+
+# Start Ouvir when you sign in to Windows.
+start_with_windows = false
+
+# Apps that ask before closing, because closing can end a running job.
+ask_before_close = ["Command Prompt", "Git Bash"]
+
+[shortcuts]
+# Opens the notch and listens.
+listen = "Ctrl+Alt+Space"
+# Opens the notch for typing.
+type = "Ctrl+Alt+T"
+
+[wake]
+# Listen for the wake phrase. While true, the microphone is always on.
+enabled = false
+# The phrase that opens the notch.
+phrase = "Hey Ouvir"
+
+[speech]
+# Speech-to-text model: "small.en" or "base.en" (compared in Phase 1).
+model = "small.en"
+
+[ai]
+# Local Ollama model for loose wording. Never use a cloud model.
+model = "qwen2.5:7b"
+
+[browser]
+# Where searches go. {query} is replaced by the words you search for.
+search_url = "https://search.brave.com/search?q={query}"
+
+[sites]
+# "Go to <name>" opens the address. Only http and https work.
+youtube = "https://www.youtube.com"
+github = "https://github.com"
+gmail = "https://mail.google.com"
+
+[nicknames]
+# What you say = the name in the Start menu (or a program path or web address).
+"vs code" = "Visual Studio Code"
+"teams" = "Microsoft Teams"
+"docker" = "Docker Desktop"
+"cmd" = "Command Prompt"
+
+[corrections]
+# What Ouvir tends to mishear = what you meant.
+"spot if i" = "spotify"

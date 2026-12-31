@@ -54,7 +54,16 @@ docs/
 
 ## Commands
 
-Fill this in during Phase 0: install, run, test Python, test TypeScript.
+Run from the project folder, in PowerShell.
+
+| Task | Command |
+|---|---|
+| Create the Python environment (once) | `py -3.14 -m venv .venv` |
+| Install Python packages | `.venv\Scripts\python -m pip install -r engine\requirements.txt` |
+| Install app packages | `npm --prefix app install` |
+| Run the app | `npm --prefix app start` |
+| Test Python | `.venv\Scripts\python -m pytest engine` |
+| Test TypeScript | `npm --prefix app test` |
 
 ## Git
 

@@ -7,7 +7,7 @@ Voice is tested first because it is the biggest risk. If it can't hear Kirby's a
 ## Phase 0: Setup
 
 - [ ] Kirby approves `docs/DESIGN.md`
-- [ ] Check what is installed: Python 3.13, Node.js 22.12 or newer, Git, Ollama with `qwen2.5:7b`. Ask before installing what is missing.
+- [ ] Check what is installed: Python 3.14, Node.js 22.12 or newer, Git, Ollama with `qwen2.5:7b`. Ask before installing what is missing.
 - [ ] Start a git repository with a `.gitignore`, a Python virtual environment and an empty app that runs
 - [ ] Create `config.toml` with comments explaining every setting
 - [ ] Print the Start menu app list. Kirby adds nicknames. If Vuelta isn't listed, ask how Kirby starts it and add its path or address.

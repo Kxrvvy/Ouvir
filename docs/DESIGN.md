@@ -1,6 +1,6 @@
 # Ouvir: design
 
-Status: waiting for Kirby's approval. Date: 2026-12-31.
+Status: approved by Kirby. Date: 2026-12-31.
 
 Items marked **(call)** were chosen by Claude, not by Kirby. Change any of them.
 
@@ -250,7 +250,7 @@ The log records the action and any error. It does not record full spoken text un
 
 ### Libraries
 
-Python 3.13: `faster-whisper`, `sherpa-onnx`, `sounddevice`, `rapidfuzz`, `psutil`, `pywin32`, `pycaw`, `winrt-Windows.Media.Control`, `keyring`, `pytest`.
+Python 3.14: `faster-whisper`, `sherpa-onnx`, `sounddevice`, `rapidfuzz`, `psutil`, `pywin32`, `pycaw`, `winrt-Windows.Media.Control`, `keyring`, `pytest`.
 Node.js 22.12 or newer: `electron`, `typescript`, `vitest`. No React or other UI framework **(call)**, because the notch is small and plain TypeScript is easier to learn from.
 
 ## 7. How we know it works
