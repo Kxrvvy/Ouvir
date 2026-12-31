@@ -6,13 +6,13 @@ Voice is tested first because it is the biggest risk. If it can't hear Kirby's a
 
 ## Phase 0: Setup
 
-- [ ] Kirby approves `docs/DESIGN.md`
-- [ ] Check what is installed: Python 3.14, Node.js 22.12 or newer, Git, Ollama with `qwen2.5:7b`. Ask before installing what is missing.
-- [ ] Start a git repository with a `.gitignore`, a Python virtual environment and an empty app that runs
-- [ ] Create `config.toml` with comments explaining every setting
-- [ ] Print the Start menu app list. Kirby adds nicknames. If Vuelta isn't listed, ask how Kirby starts it and add its path or address.
-- [ ] Free Ctrl+Alt+Space from Claude Desktop, or choose other keys
-- [ ] Fill in the Commands part of `CLAUDE.md`
+- [x] Kirby approves `docs/DESIGN.md`
+- [x] Check what is installed: Python 3.14, Node.js 22.12 or newer, Git, Ollama with `qwen2.5:7b`. Ask before installing what is missing.
+- [x] Start a git repository with a `.gitignore`, a Python virtual environment and an empty app that runs
+- [x] Create `config.toml` with comments explaining every setting
+- [x] Print the Start menu app list. Kirby adds nicknames. If Vuelta isn't listed, ask how Kirby starts it and add its path or address.
+- [x] Free Ctrl+Alt+Space from Claude Desktop, or choose other keys
+- [x] Fill in the Commands part of `CLAUDE.md`
 
 **Check:** the test commands for both languages run.
 
