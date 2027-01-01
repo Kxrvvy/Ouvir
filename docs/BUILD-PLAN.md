@@ -33,12 +33,12 @@ A small command-line test, not the real app.
 
 ## Phase 2: The notch
 
-- [ ] Frameless window, 300 x 40, top middle, with slide down and up
-- [ ] Both shortcuts, Esc, and a clear message when a shortcut is taken
-- [ ] Windows light or dark colors and accent color
-- [ ] Growing for longer content, choices with arrow keys, and buttons
-- [ ] Tray icon with Quit; only one copy can run
-- [ ] Python child process and the messages from the design, with a simple echo reply
+- [x] Frameless window, 300 x 40, top middle, with slide down and up
+- [x] Both shortcuts, Esc, and a clear message when a shortcut is taken
+- [x] Windows light or dark colors and accent color
+- [x] Growing for longer content, choices with arrow keys, and buttons
+- [x] Tray icon with Quit; only one copy can run
+- [x] Python child process and the messages from the design, with a simple echo reply
 
 **Check:** type a sentence and see it come back. Kirby reviews the look and asks for changes here, while they are cheap.
 

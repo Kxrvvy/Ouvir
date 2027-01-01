@@ -3,7 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'" />
+    <link rel="stylesheet" href="notch.css" />
     <title>Ouvir</title>
   </head>
-  <body>Ouvir</body>
+  <body>
+    <main id="notch">
+      <div class="top">
+        <span class="dot" aria-hidden="true"></span>
+        <input id="input" aria-label="Type a request" placeholder="Type a request" autocomplete="off" />
+        <div id="status" role="status" hidden></div>
+      </div>
+      <div id="body" tabindex="-1"></div>
+    </main>
+    <script src="dist/renderer.js"></script>
+  </body>
 </html>

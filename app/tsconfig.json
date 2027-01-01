@@ -3,6 +3,7 @@
     "strict": true,
     "target": "es2023",
     "module": "nodenext",
+    "moduleDetection": "legacy",
     "rootDir": "src",
     "outDir": "dist",
     "types": ["node"]
