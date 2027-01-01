@@ -1,0 +1,40 @@
+open Spotify
+open Brave
+open VS Code
+open Git Bash
+open Docker Desktop
+open Teams
+open Claude
+open Command Prompt
+open Vuelta
+open a new Brave window
+switch to VS Code
+switch to Teams
+close Spotify
+close Git Bash
+close Vuelta
+close Docker Desktop
+search for cheap flights
+open Brave and search for Python tutorials
+go to YouTube
+go to github dot com
+play Hello by Adele
+play Yellow by Coldplay
+play something by Taylor Swift
+play lofi beats on YouTube
+play music
+pause
+resume
+next song
+previous song
+volume 40
+volume down
+mute
+remind me to drink water in 20 minutes
+remind me to call mom tomorrow at 5pm
+remind me to pay rent on January 5
+remind me to stretch every weekday at 10am
+show my reminders
+how much storage is left
+what's my battery
+is Discord installed

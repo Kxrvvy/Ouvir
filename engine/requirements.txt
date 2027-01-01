@@ -1,1 +1,5 @@
+faster-whisper
+nvidia-cublas-cu12
+sounddevice
+rapidfuzz
 pytest

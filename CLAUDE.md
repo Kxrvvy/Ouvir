@@ -64,6 +64,9 @@ Run from the project folder, in PowerShell.
 | Run the app | `npm --prefix app start` |
 | Test Python | `.venv\Scripts\python -m pytest engine` |
 | Test TypeScript | `npm --prefix app test` |
+| Voice test: say one thing | `.venv\Scripts\python engine\phrase_test.py try` |
+| Voice test: record the 40 phrases | `.venv\Scripts\python engine\phrase_test.py record` |
+| Voice test: compare the models | `.venv\Scripts\python engine\phrase_test.py score` |
 
 ## Git
 

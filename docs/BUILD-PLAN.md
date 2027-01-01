@@ -20,14 +20,15 @@ Voice is tested first because it is the biggest risk. If it can't hear Kirby's a
 
 A small command-line test, not the real app.
 
-- [ ] Record from the microphone, stop after 0.8 seconds of silence, and print the text
-- [ ] Write 40 test phrases covering every task and all of Kirby's main apps
-- [ ] Kirby records them once. Keep the recordings out of git.
-- [ ] Compare `small.en` and `base.en`, with and without word hints: how many are right, and how long each takes
-- [ ] Add close-name matching for app names and a correction list, then count again
-- [ ] Score by hand; the real rules come in Phase 3. A phrase is right if the command word and its app, song, artist, number or date all come out correctly after matching. Capitals, punctuation and filler words don't matter.
+- [x] Record from the microphone, stop after 0.8 seconds of silence, and print the text
+- [x] Write 40 test phrases covering every task and all of Kirby's main apps
+- [x] Kirby records them once. Keep the recordings out of git.
+- [x] Compare `small.en` and `base.en`, with and without word hints: how many are right, and how long each takes
+- [x] Add close-name matching for app names and a correction list, then count again
+- [x] Score by hand; the real rules come in Phase 3. A phrase is right if the command word and its app, song, artist, number or date all come out correctly after matching. Capitals, punctuation and filler words don't matter.
 
 **Check:** at least 38 of 40 are right by that scoring, and text appears within about 2 seconds of the end of speech.
+**Result:** accepted by Kirby with a known gap. Three sets of recordings scored 37, 35 and 36 of 40 by hand (target 38), with about 1 second of wait. Retest in Finish.
 **If not:** stop. Show Kirby the misses and the options, such as a larger model, the graphics card or a better microphone.
 
 ## Phase 2: The notch
@@ -127,6 +128,7 @@ This needs only Phase 4, so it can move earlier if Kirby wants it sooner. It is 
 ## Finish
 
 - [ ] Run every target in section 7 of the design and write down the results
+- [ ] Retest the 40 voice phrases (Phase 1 ended at 35 to 37 of 40). Check "open Brave", which failed in two sets.
 - [ ] Write a short `README.md`: how to start it, change settings, add an app nickname, and add a new command
 - [ ] Kirby uses it for a week and notes every mistake before version 2 starts
 
