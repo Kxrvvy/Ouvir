@@ -1,8 +1,7 @@
-"""What Python answers to each message from the app. Phase 2 only echoes."""
-
-
-def result(request_id: int, ok: bool, message: str, **extra: object) -> dict:
-    return {"type": "result", "id": request_id, "ok": ok, "message": message, **extra}
+"""What Python answers to each message from the app."""
+from matching import apply_corrections
+from replies import result
+from rules import parse
 
 
 def ready(config: dict) -> dict:
@@ -11,24 +10,22 @@ def ready(config: dict) -> dict:
             "wake_enabled": config["wake"]["enabled"]}
 
 
-def handle(message: object, config: dict) -> list[dict]:
+def handle(message: object, config: dict, actions) -> list[dict]:
     if not isinstance(message, dict) or not isinstance(message.get("id"), int):
         return []
     kind, request_id = message.get("type"), message["id"]
+    if kind == "cancel":
+        actions.forget()
+        return []
     if kind == "listen":
         return [result(request_id, False, "Voice arrives in Phase 4. Use Ctrl+Alt+T to type.")]
     if kind == "choose" and isinstance(message.get("value"), str):
-        return [result(request_id, True, f"You picked: {message['value']}")]
+        reply = actions.choose(request_id, message["value"])
+        return [reply] if reply else []
     text = message.get("text")
     if kind != "text" or not isinstance(text, str) or not text.strip():
         return []
-    # "choices" and "list" are Phase 2 samples, so the notch can be seen growing.
-    if text == "choices":
-        return [{"type": "ask", "id": request_id, "message": "Did you mean...?",
-                 "details": ["A sample question"], "voice_reply": False,
-                 "choices": [{"label": name, "value": name}
-                             for name in ("Brave", "Git Bash", "VS Code")]}]
-    if text == "list":
-        return [result(request_id, True, "A sample list",
-                       items=[f"Item {number}" for number in range(1, 31)])]
-    return [result(request_id, True, f"You typed: {text}")]
+    command = parse(apply_corrections(text, config["corrections"]))
+    if not command:
+        return [result(request_id, False, "I can't do that yet.")]
+    return [actions.run(request_id, *command)]

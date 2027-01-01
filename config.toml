@@ -8,7 +8,7 @@ debug = false
 start_with_windows = false
 
 # Apps that ask before closing, because closing can end a running job.
-ask_before_close = ["Command Prompt", "Git Bash"]
+ask_before_close = ["Command Prompt", "Git Bash", "Terminal"]
 
 [shortcuts]
 # Opens the notch and listens.

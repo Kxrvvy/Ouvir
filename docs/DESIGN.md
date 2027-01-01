@@ -116,7 +116,8 @@ It never guesses. It shows up to 5 choices ("Did you mean...?") that can be clic
 - "Open X": brings X to the front if it is running, otherwise starts it. "Open a new X window" always starts another **(call)**.
 - "Switch to X": brings X to the front. If it isn't running, it says so and offers to open it.
 - "Close X": asks the window to close normally, so "save your work?" prompts still appear. If X has several windows, it lists them with an "All" choice **(call)**.
-- Command Prompt and Git Bash always ask before closing, because they can end a running job without a warning. The apps that ask first are a list in `config.toml` **(call)**.
+- Command Prompt, Git Bash and Terminal always ask before closing, because they can end a running job without a warning. The apps that ask first are a list in `config.toml` **(call)**.
+- Command Prompt opens inside Windows Terminal on this laptop, so it is recognised by the title of the active tab. Closing that window closes every tab in it, and the question says so.
 - Some apps, such as Teams, Spotify and Docker Desktop, may keep running near the clock after closing. That is normal. The result says "Closed the window", not "Quit".
 - An app running as administrator may refuse to be switched to or closed. Say so plainly.
 - "Open cmd" only opens the window. The assistant never types into it.

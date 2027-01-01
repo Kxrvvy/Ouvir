@@ -47,7 +47,7 @@ body {
 
 input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
 #status { flex: 1; min-width: 0; padding: 8px 0; overflow-wrap: anywhere; }
-#status.failed { color: var(--bad); }
+.failed { color: var(--bad); }
 
 #body { overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; padding: 0 var(--space); }
 #body:not(:empty) { padding-bottom: var(--space); }

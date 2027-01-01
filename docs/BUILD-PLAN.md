@@ -44,10 +44,10 @@ A small command-line test, not the real app.
 
 ## Phase 3: Apps, by typing
 
-- [ ] The rules step, with tests for many wordings, including ones that must not match
-- [ ] App list, nicknames, close matches and "Did you mean...?"
-- [ ] Open, open new window, switch, and normal close, including several windows and the apps that ask first
-- [ ] Confirm that each action really happened before reporting it
+- [x] The rules step, with tests for many wordings, including ones that must not match
+- [x] App list, nicknames, close matches and "Did you mean...?"
+- [x] Open, open new window, switch, and normal close, including several windows and the apps that ask first
+- [x] Confirm that each action really happened before reporting it
 
 **Check:** open, switch to and close every main app. Close an editor with unsaved text and see the save prompt.
 

@@ -7,6 +7,8 @@ import tomllib
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+import windows
+from actions import Actions
 from messages import handle, ready
 
 CONFIG_PATH = Path(__file__).parents[1] / "config.toml"
@@ -32,15 +34,24 @@ def main() -> None:
     try:
         config = tomllib.loads(CONFIG_PATH.read_text(encoding="utf-8"))
         start_log(config["debug"])
-        send(ready(config))
     except (OSError, KeyError, tomllib.TOMLDecodeError) as error:
         send({"type": "error", "message": f"Problem with config.toml: {error}"})
         return
+    try:
+        actions = Actions(config, windows)
+    except Exception:
+        logging.exception("could not read the app list")
+        send({"type": "error", "message": "I couldn't read the app list. See the log."})
+        return
+    send(ready(config))
     logging.info("started")
     for line in sys.stdin:
         try:
             message = json.loads(line)
-            for reply in handle(message, config):
+            # Opening an app can take seconds, so say something first.
+            if isinstance(message, dict) and message.get("type") in ("text", "choose"):
+                send({"type": "status", "id": message.get("id"), "state": "working"})
+            for reply in handle(message, config, actions):
                 send(reply)
             # Typed text is only logged when debug is on.
             logging.info("handled %s", message.get("type") if isinstance(message, dict) else "?")
