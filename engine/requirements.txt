@@ -2,4 +2,6 @@ faster-whisper
 nvidia-cublas-cu12
 sounddevice
 rapidfuzz
+pywin32
+psutil
 pytest
