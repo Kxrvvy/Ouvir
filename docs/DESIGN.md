@@ -228,9 +228,9 @@ text -> 1. simple rules -> clear match? -> do it
 
 ### Voice
 
-- `faster-whisper` running on the processor, so it does not compete with Ollama **(call)**. Start with the `small.en` model and compare it with `base.en` in Phase 1.
+- `faster-whisper` with the `small.en` model on the graphics card. It takes about 0.4 GB beside `qwen2.5:7b`, and text appears about 1 second after speech ends (about 2.5 on the processor). If the graphics card can't be used, it falls back to the processor. Phase 1 also tried `base.en`, `large-v3-turbo` and `distil-large-v3`; all were less accurate on Kirby's voice.
 - Loaded at startup and kept loaded, so listening starts quickly.
-- App names, nicknames and common command words are given to it as hints.
+- Main app names and the one-word commands (pause, resume, mute) are given to it as hints. Longer command words such as "remind me" are not, because the model then left them out.
 - Close mishearings ("spot if I") are fixed by matching against the app list, and by a correction list in `config.toml`.
 - The wake phrase uses `sherpa-onnx` keyword spotting **(call)**: it runs offline, supports Windows and lets Kirby choose the phrase without training a model. `faster-whisper` is too heavy to run all day. One part of the engine owns the microphone and shares the sound, so the two don't compete for it.
 - Recordings stay in memory and are never saved, except in the Phase 1 test, where Kirby chooses to record samples.
@@ -250,7 +250,7 @@ The log records the action and any error. It does not record full spoken text un
 
 ### Libraries
 
-Python 3.14: `faster-whisper`, `sherpa-onnx`, `sounddevice`, `rapidfuzz`, `psutil`, `pywin32`, `pycaw`, `winrt-Windows.Media.Control`, `keyring`, `pytest`.
+Python 3.14: `faster-whisper`, `nvidia-cublas-cu12`, `sherpa-onnx`, `sounddevice`, `rapidfuzz`, `psutil`, `pywin32`, `pycaw`, `winrt-Windows.Media.Control`, `keyring`, `pytest`.
 Node.js 22.12 or newer: `electron`, `typescript`, `vitest`. No React or other UI framework **(call)**, because the notch is small and plain TypeScript is easier to learn from.
 
 ## 7. How we know it works
